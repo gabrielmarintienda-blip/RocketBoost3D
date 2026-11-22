@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 116ced8b6edc2164d8f1469f969e3f5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoPowerUp
-  ammoAmount: 5
+  ammoAmount: 7
 --- !u!65 &4562906377756600167
 BoxCollider:
   m_ObjectHideFlags: 0

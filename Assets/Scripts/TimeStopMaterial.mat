@@ -25,12 +25,15 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _Contrast: 1.2
     - _Desaturate: 0.35
     - _EdgeWidth: 0.15
+    - _Hold: 0
+    - _HoldInvert: 0
     - _Radius: -1
     - _Reverse: 0
     m_Colors:
-    - _Center: {r: 0.56588715, g: 0.31026566, b: 0, a: 0}
+    - _Center: {r: 0.47860494, g: 0.27000046, b: 0, a: 0}
     - _RingColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

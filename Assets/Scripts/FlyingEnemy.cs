@@ -20,6 +20,8 @@ public class FlyingEnemy : MonoBehaviour
     private Vector3 initialPosition;
     private Vector3 baseScale;
     private Tween floatingTween;
+    // Boss fight: when true, every enemy chases the player from any distance
+    public static bool AlwaysChase;
 
     private enum EnemyState
     {
@@ -73,6 +75,15 @@ public class FlyingEnemy : MonoBehaviour
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
         if (distanceToPlayer <= detectionRange)
+        {
+            StartChasing(distanceToPlayer);
+        }
+        else if (currentState == EnemyState.Chasing && distanceToPlayer > loseRange)
+        {
+            // Return to initial position
+            ReturnToInitialPosition();
+        }
+        if (AlwaysChase || distanceToPlayer <= detectionRange)
         {
             StartChasing(distanceToPlayer);
         }

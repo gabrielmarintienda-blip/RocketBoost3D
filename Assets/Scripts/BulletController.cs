@@ -46,19 +46,17 @@ public class BulletController : MonoBehaviour
         // Return the bullet to the pool
         gameObject.SetActive(false);
     }
-
     private void EnemiesCollision(Collider enemyCollider)
     {
-        // Look for the health component on the enemy that was hit
-        EnemiesHealth enemyHealth = enemyCollider.GetComponent<EnemiesHealth>();
+        // Works for normal enemies and for the boss (both implement IDamageable)
+        IDamageable target = enemyCollider.GetComponentInParent<IDamageable>();
 
-        if (enemyHealth != null)
+        if (target != null)
         {
-            // Apply damage and pass the impact position for the particles
-            enemyHealth.TakeDamage(damage, transform.position);
+            target.TakeDamage(damage, transform.position);
         }
 
-        // Normal bullets disappear on impact; the charged bullet goes through enemies
+        // Normal bullets disappear on impact; the charged bullet goes through
         if (!isCharged)
             DeactivateBullet();
     }

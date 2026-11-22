@@ -6,7 +6,10 @@ Shader "Custom/TimeStopFullscreen"
         _EdgeWidth ("Edge Width", Float) = 0.15
         _Center ("Center (viewport)", Vector) = (0.5, 0.5, 0, 0)
         _Reverse ("Reverse", Float) = 0
-        _Desaturate ("Desaturate", Range(0, 1)) = 0.35
+        _Desaturate ("Desaturate (wave look)", Range(0, 1)) = 0.35
+        _Hold ("Hold (0 = negative, 1 = black and white)", Range(0, 1)) = 0
+        _Contrast ("Black and White Contrast", Range(0.5, 2)) = 1.2
+        _HoldInvert ("Invert Black and White", Range(0, 1)) = 0
         _RingColor ("Ring Color", Color) = (1, 1, 1, 1)
     }
 
@@ -33,6 +36,9 @@ Shader "Custom/TimeStopFullscreen"
             float4 _Center;
             float _Reverse;
             float _Desaturate;
+            float _Hold;
+            float _Contrast;
+            float _HoldInvert;
             float4 _RingColor;
 
             float4 Frag(Varyings input) : SV_Target
@@ -52,13 +58,22 @@ Shader "Custom/TimeStopFullscreen"
                 // Bright ring at the wave front
                 float ring = smoothstep(_Radius - _EdgeWidth, _Radius, dist) * inside;
 
-                // Reverse wave: the inside shows normal colors, the outside stays negative
+                // Reverse wave: the inside shows normal colors, the outside keeps the stopped look
                 float mask = lerp(inside, 1.0 - inside, _Reverse);
 
-                // The World look: negative colors, partly desaturated
+                // Look 1 (wave): negative colors, partly desaturated
                 float3 negative = 1.0 - col.rgb;
-                float gray = dot(negative, float3(0.299, 0.587, 0.114));
-                float3 stopped = lerp(negative, gray.xxx, _Desaturate);
+                float negativeGray = dot(negative, float3(0.299, 0.587, 0.114));
+                float3 waveLook = lerp(negative, negativeGray.xxx, _Desaturate);
+
+                // Look 2 (hold): black and white with a bit of extra contrast
+                float gray = dot(col.rgb, float3(0.299, 0.587, 0.114));
+                gray = saturate((gray - 0.5) * _Contrast + 0.5);
+                gray = lerp(gray, 1.0 - gray, _HoldInvert);
+                float3 holdLook = gray.xxx;
+
+                // _Hold blends from the wave look to the black and white look
+                float3 stopped = lerp(waveLook, holdLook, _Hold);
 
                 float3 result = lerp(col.rgb, stopped, mask);
                 result += ring * _RingColor.rgb * 0.6;

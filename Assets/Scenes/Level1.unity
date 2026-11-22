@@ -23484,7 +23484,7 @@ AudioSource:
   m_GameObject: {fileID: 1007480046}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8459340623846968778, guid: 3d6fc7e36df7c8043829ebd29a7cedf2, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9c9488cc228717240a5cf994122eb88f, type: 3}
   m_PlayOnAwake: 1
@@ -29879,7 +29879,9 @@ MonoBehaviour:
   verticalRadius: 8
   minSpawnHeight: 2
   minSeparation: 3.5
+  verticalLevel: 0
   minDistanceFromPlayer: 8
+  minAheadOfPlayer: 10
   maxAttempts: 40
   retryDelay: 0.25
   spawnGroups:
@@ -29887,22 +29889,34 @@ MonoBehaviour:
     spawnCenter: {fileID: 1936971777}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 40
+    useStartY: 0
+    startY: 0
     enemyCount: 1
     spawnInterval: 2
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 1192863814}
     spawnCenter: {fileID: 1192863813}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 67
+    useStartY: 0
+    startY: 0
     enemyCount: 3
     spawnInterval: 2
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 58923530}
     spawnCenter: {fileID: 58923529}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 84
+    useStartY: 0
+    startY: 0
     enemyCount: 2
     spawnInterval: 4
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
 --- !u!1 &1298098696
 GameObject:
@@ -47003,7 +47017,9 @@ MonoBehaviour:
   verticalRadius: 3.5
   minSpawnHeight: 2
   minSeparation: 3.5
+  verticalLevel: 0
   minDistanceFromPlayer: 8
+  minAheadOfPlayer: 10
   maxAttempts: 40
   retryDelay: 0.25
   spawnGroups:
@@ -47011,22 +47027,34 @@ MonoBehaviour:
     spawnCenter: {fileID: 1122876687}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 40
+    useStartY: 0
+    startY: 0
     enemyCount: 1
     spawnInterval: 8
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 2035442565}
     spawnCenter: {fileID: 2035442564}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 67
+    useStartY: 0
+    startY: 0
     enemyCount: 2
     spawnInterval: 8
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 1391284131}
     spawnCenter: {fileID: 1391284130}
     tint: {r: 0, g: 0, b: 0, a: 0}
     startX: 84
+    useStartY: 0
+    startY: 0
     enemyCount: 1
     spawnInterval: 4
+    overrideRotation: 0
+    spawnRotation: {x: 0, y: 0, z: 0}
     hasStarted: 0
 --- !u!4 &1853454498
 Transform:

@@ -118,6 +118,7 @@ MonoBehaviour:
   movement: {x: -5, y: 3, z: 0}
   duration: 2
   delay: 0
+  useWorldSpace: 1
 --- !u!114 &6254381371452956633
 MonoBehaviour:
   m_ObjectHideFlags: 0

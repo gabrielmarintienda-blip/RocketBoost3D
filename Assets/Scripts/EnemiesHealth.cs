@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class EnemiesHealth : MonoBehaviour
+public class EnemiesHealth : MonoBehaviour, IDamageable
 {
     [Header("Health")]
     [SerializeField] private EnemyData enemyData;

@@ -197,6 +197,7 @@ MonoBehaviour:
   maxFuel: 100
   fuelConsumptionPerSecond: 5
   fuelText: {fileID: 0}
+  fuelBar: {fileID: 0}
   thrustParticles: {fileID: 3562223299483034276}
   leftthrustParticles: {fileID: 5701029041012268004}
   rightthrustParticles: {fileID: 3060343947186376898}
@@ -220,6 +221,15 @@ MonoBehaviour:
   bulletSpeed: 20
   bulletPerSecond: 0.25
   bulletDamage: 1
+  chargedBulletScale: 3
+  chargedBulletDamage: 9999
+  ammoBars: []
+  shootSounds:
+  - {fileID: 8300000, guid: 47946f8614c2f034fb4c22c319893fbf, type: 3}
+  - {fileID: 8300000, guid: 5315e76c739dd1143bc0d6345cd3a667, type: 3}
+  chargedShootSound: {fileID: 8300000, guid: f4d2d85dfb62e3646b962360bcf34b06, type: 3}
+  shootVolume: 0.7
+  sfxMixerGroup: {fileID: -4385824120031757129, guid: 3d6fc7e36df7c8043829ebd29a7cedf2, type: 2}
 --- !u!114 &7348683473126648741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,10 +304,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bf1b098c7a03e459b93389867c244b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionManager
+  sfxSource: {fileID: 0}
+  engineSource: {fileID: 0}
   explosionAudio: {fileID: 8300000, guid: 558c923360273194ab2b15484e4bff5a, type: 3}
   landingAudio: {fileID: 8300000, guid: 4b5b13dc4e8bb4b4cb8ac26aa5392a63, type: 3}
   explosionParticles: {fileID: 2019801588696229204}
   landingParticles: {fileID: 5975140754248992093}
+  victoryScreen: {fileID: 0}
 --- !u!82 &8448097589490375733
 AudioSource:
   m_ObjectHideFlags: 0

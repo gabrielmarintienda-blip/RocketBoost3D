@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Three enemy groups spawn from their pools once the ship passes startX.
-// The area is an XY ellipse: the same Z as the player, less height than width.
-// Enemies never spawn under the ground, behind the player, too close to the player
-// or on top of another enemy, and they grow in instead of popping in.
+// Three enemy groups spawn from their pools once the ship passes their start position.
+// The area is an ellipse around spawnCenter, at the same Z as the player.
+// Supports horizontal levels (advance along +X) and vertical levels (advance along +Y).
+// Enemies never spawn under the ground (horizontal levels), behind the player, too close
+// to the player or on top of another enemy, and they grow in instead of popping in.
 public class EnemySpawner : MonoBehaviour
 {
     [System.Serializable]
@@ -15,8 +16,15 @@ public class EnemySpawner : MonoBehaviour
         public Transform spawnCenter;
         public Color tint = Color.white;
         public float startX;
+        [Tooltip("If enabled, the group starts when the player passes startY instead of startX (vertical levels)")]
+        public bool useStartY;
+        public float startY;
         public int enemyCount;
         public float spawnInterval = 3f;
+        [Tooltip("If enabled, enemies of this group spawn with spawnRotation instead of the prefab's rotation")]
+        public bool overrideRotation;
+        [Tooltip("Euler angles applied to the enemy when it spawns (only used if overrideRotation is enabled)")]
+        public Vector3 spawnRotation;
 
         [HideInInspector] public bool hasStarted;
     }
@@ -24,14 +32,19 @@ public class EnemySpawner : MonoBehaviour
     [Header("Spawn Area")]
     [SerializeField] private float radius = 9f;
     [SerializeField] private float verticalRadius = 3.5f;
+    [Tooltip("Enemies never spawn below this Y. Ignored in vertical levels")]
     [SerializeField] private float minSpawnHeight = 2f;
     [Tooltip("Minimum distance between a new enemy and any enemy that is already alive")]
     [SerializeField] private float minSeparation = 3.5f;
 
+    [Header("Level Direction")]
+    [Tooltip("Enable if the level advances upwards (+Y). Disabled = horizontal level (+X)")]
+    [SerializeField] private bool verticalLevel = false;
+
     [Header("Player Safety")]
     [Tooltip("Keep this above the enemies' detection range so they don't spawn already chasing")]
     [SerializeField] private float minDistanceFromPlayer = 8f;
-    [Tooltip("Enemies only spawn at least this far IN FRONT of the player (to the right). Set it a bit beyond the screen edge")]
+    [Tooltip("Enemies only spawn at least this far IN FRONT of the player (to the right, or above if Vertical Level is enabled). Set it a bit beyond the screen edge")]
     [SerializeField] private float minAheadOfPlayer = 10f;
     [SerializeField] private int maxAttempts = 40;
     [SerializeField] private float retryDelay = 0.25f;
@@ -61,7 +74,11 @@ public class EnemySpawner : MonoBehaviour
                 continue;
             }
 
-            if (playerTransform.position.x >= group.startX)
+            // Each group picks its own axis, so old horizontal groups keep working unchanged
+            float progress = group.useStartY ? playerTransform.position.y : playerTransform.position.x;
+            float start = group.useStartY ? group.startY : group.startX;
+
+            if (progress >= start)
             {
                 group.hasStarted = true;
                 StartCoroutine(SpawnEnemies(group));
@@ -92,16 +109,35 @@ public class EnemySpawner : MonoBehaviour
             {
                 flyingEnemy.Spawn(spawnPosition);
             }
+            if (group.overrideRotation)
+            {
+                enemy.transform.rotation = Quaternion.Euler(group.spawnRotation);
+            }
 
             yield return new WaitForSeconds(group.spawnInterval);
         }
     }
 
+            // Used by the boss: spawns a group's enemies on demand, ignoring its startX
+        public void SpawnGroupNow(int groupIndex)
+        {
+            if (groupIndex < 0 || groupIndex >= spawnGroups.Count) return;
+            if (spawnGroups[groupIndex].spawnCenter == null) return;
+
+            StartCoroutine(SpawnEnemies(spawnGroups[groupIndex]));
+        }
+
+        // Used when the boss dies (the boss is the last fight, so cancelling everything is fine)
+        public void StopAllSpawning()
+        {
+            StopAllCoroutines();
+        }
+
     // Returns false when no valid position was found (the caller tries again shortly)
     private bool TryPickSpawnPosition(SpawnGroup group, out Vector3 position)
     {
         Vector3 center = group.spawnCenter.position;
-        // 2.5D game: the ellipse is XY and the depth matches the ship.
+        // 2.5D game: the ellipse is on the XY plane and the depth matches the ship.
         center.z = playerTransform.position.z;
 
         // Positions of the enemies alive right now (collected once, not per attempt)
@@ -120,14 +156,18 @@ public class EnemySpawner : MonoBehaviour
             Vector2 offset = Random.insideUnitCircle;
             Vector3 candidate = center + new Vector3(offset.x * radius, offset.y * verticalRadius, 0f);
 
-            // Never under the ground (discard instead of clamping, so they don't line up)
-            if (candidate.y < minSpawnHeight)
+            // Never under the ground (discard instead of clamping, so they don't line up).
+            // Only makes sense in horizontal levels.
+            if (!verticalLevel && candidate.y < minSpawnHeight)
             {
                 continue;
             }
 
             // Never behind the player: only spawn ahead of the ship
-            if (candidate.x < playerTransform.position.x + minAheadOfPlayer)
+            // (to the right in horizontal levels, above in vertical levels)
+            float candidateAxis = verticalLevel ? candidate.y : candidate.x;
+            float playerAxis = verticalLevel ? playerTransform.position.y : playerTransform.position.x;
+            if (candidateAxis < playerAxis + minAheadOfPlayer)
             {
                 continue;
             }
@@ -207,12 +247,20 @@ public class EnemySpawner : MonoBehaviour
             Gizmos.color = Color.red;
             DrawEllipse(playerTransform.position, minDistanceFromPlayer, minDistanceFromPlayer);
 
-            // Enemies only spawn to the right of this yellow line
+            // Enemies only spawn beyond this yellow line
+            // (to the right in horizontal levels, above in vertical levels)
             Gizmos.color = Color.yellow;
-            float limitX = playerTransform.position.x + minAheadOfPlayer;
-            Vector3 bottom = new Vector3(limitX, playerTransform.position.y - 10f, playerTransform.position.z);
-            Vector3 top = new Vector3(limitX, playerTransform.position.y + 10f, playerTransform.position.z);
-            Gizmos.DrawLine(bottom, top);
+            Vector3 p = playerTransform.position;
+            if (verticalLevel)
+            {
+                float limitY = p.y + minAheadOfPlayer;
+                Gizmos.DrawLine(new Vector3(p.x - 10f, limitY, p.z), new Vector3(p.x + 10f, limitY, p.z));
+            }
+            else
+            {
+                float limitX = p.x + minAheadOfPlayer;
+                Gizmos.DrawLine(new Vector3(limitX, p.y - 10f, p.z), new Vector3(limitX, p.y + 10f, p.z));
+            }
         }
     }
 

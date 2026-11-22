@@ -101,6 +101,8 @@ public class CollisionManager : MonoBehaviour
     {
         Debug.Log("Barrel");
         ApplyHit();
+        PlayExplosionSound();
+        explosionParticles.Play();
         Destroy(barrel);
     }
 

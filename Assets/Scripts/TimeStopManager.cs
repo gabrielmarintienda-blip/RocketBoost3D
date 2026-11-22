@@ -1,6 +1,6 @@
 using System.Collections;
-using UnityEngine;
 using DG.Tweening;
+using UnityEngine;
 
 public class TimeStopManager : MonoBehaviour
 {
@@ -17,6 +17,7 @@ public class TimeStopManager : MonoBehaviour
     [SerializeField] private Material effectMaterial;
     [SerializeField] private float waveDuration = 0.6f;
     [SerializeField] private float maxRadius = 2.5f;
+    [SerializeField] private float holdFadeDuration = 0.3f;
 
     private Transform player;
     private Coroutine routine;
@@ -58,14 +59,20 @@ public class TimeStopManager : MonoBehaviour
         PlaySfx(timeStopSfx);
         if (music != null) music.Pause();
 
+        // 1. Negative wave expands from the player until it covers the screen
         yield return PlayWave(false);
 
-        // The effect stays on screen while time is stopped
+        // 2. Negative fades into black and white, which stays for the whole time stop
+        yield return FadeHold(0f, 1f);
+
         stopEndTime = Mathf.Max(stopEndTime, Time.time);
         while (Time.time < stopEndTime)
             yield return null;
 
-        // Time resumes together with the reverse wave
+        // 3. Black and white goes back to negative for a moment...
+        yield return FadeHold(1f, 0f);
+
+        // 4. ...and time resumes together with the reverse wave
         IsStopped = false;
         DOTween.PlayAll();
         PlaySfx(timeResumeSfx);
@@ -101,6 +108,22 @@ public class TimeStopManager : MonoBehaviour
         effectMaterial.SetFloat("_Radius", maxRadius);
     }
 
+    // Blends the stopped look: 0 = negative, 1 = black and white
+    private IEnumerator FadeHold(float from, float to)
+    {
+        if (effectMaterial == null) yield break;
+
+        float t = 0f;
+        while (t < holdFadeDuration)
+        {
+            t += Time.deltaTime;
+            effectMaterial.SetFloat("_Hold", Mathf.Lerp(from, to, t / holdFadeDuration));
+            yield return null;
+        }
+
+        effectMaterial.SetFloat("_Hold", to);
+    }
+
     private Vector4 GetPlayerViewportPosition()
     {
         Camera cam = Camera.main;
@@ -117,6 +140,7 @@ public class TimeStopManager : MonoBehaviour
 
         effectMaterial.SetFloat("_Radius", -1f);
         effectMaterial.SetFloat("_Reverse", 0f);
+        effectMaterial.SetFloat("_Hold", 0f);
     }
 
     private void PlaySfx(AudioClip clip)
