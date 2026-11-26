@@ -16,3 +16,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 4814070135206895109, guid: 65767d57c890045419482f2fc465c2ae, type: 3}
   health: 20
   damage: 10
+  deathEffectPrefab: {fileID: 301872123279727256, guid: 062d788a193904346bcf06464be4f4f9, type: 3}
+  deathSound: {fileID: 8300000, guid: 558c923360273194ab2b15484e4bff5a, type: 3}
+  deathSoundVolume: 0.272
+  sfxMixerGroup: {fileID: -4385824120031757129, guid: 3d6fc7e36df7c8043829ebd29a7cedf2, type: 2}

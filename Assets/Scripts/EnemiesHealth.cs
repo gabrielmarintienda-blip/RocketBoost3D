@@ -33,7 +33,48 @@ public class EnemiesHealth : MonoBehaviour, IDamageable
             if (ScoreManager.Instance != null)
                 ScoreManager.Instance.RegisterKill();
 
+            PlayDeathFeedback();
+
             gameObject.SetActive(false);
+        }
+    }
+
+    // Explosion effect + sound, both created outside the enemy so they survive SetActive(false)
+    private void PlayDeathFeedback()
+    {
+        if (enemyData == null) return;
+
+        if (enemyData.deathEffectPrefab != null)
+        {
+            GameObject effect = Instantiate(enemyData.deathEffectPrefab, transform.position, Quaternion.identity);
+            effect.SetActive(true); // in case the prefab root was saved as inactive
+
+            // Play every particle system explicitly, so it works even if "Play On Awake" is off in the prefab
+            // Destroy the effect once the longest particle system has finished
+            float lifetime = 0f;
+            foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>())
+            {
+                ps.Play();
+                lifetime = Mathf.Max(lifetime, ps.main.duration + ps.main.startLifetime.constantMax);
+            }
+            Destroy(effect, lifetime > 0f ? lifetime : 3f);
+        }
+
+        if (enemyData.deathSound != null)
+        {
+            // Temporary AudioSource routed through the SFX mixer group
+            // (AudioSource.PlayClipAtPoint ignores the mixer, so the SFX slider would not affect it)
+            GameObject soundObject = new GameObject("EnemyDeathSound");
+            soundObject.transform.position = transform.position;
+
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+            source.clip = enemyData.deathSound;
+            source.volume = enemyData.deathSoundVolume;
+            source.spatialBlend = 0f; // 2D sound, same volume across the whole screen
+            source.outputAudioMixerGroup = enemyData.sfxMixerGroup;
+            source.Play();
+
+            Destroy(soundObject, enemyData.deathSound.length + 0.1f);
         }
     }
 

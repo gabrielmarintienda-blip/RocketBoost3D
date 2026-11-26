@@ -11,7 +11,7 @@ public class LandingPadTrigger : MonoBehaviour
     {
         // Fallback: find it in the scene if it wasn't assigned (includes inactive objects)
         if (victoryScreen == null)
-            victoryScreen = FindFirstObjectByType<VictoryScreen>(FindObjectsInactive.Include);
+            victoryScreen = FindAnyObjectByType<VictoryScreen>(FindObjectsInactive.Include);
     }
 
     // Used when the pad's collider has "Is Trigger" enabled

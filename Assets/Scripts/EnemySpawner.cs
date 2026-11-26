@@ -142,7 +142,7 @@ public class EnemySpawner : MonoBehaviour
 
         // Positions of the enemies alive right now (collected once, not per attempt)
         activeEnemyPositions.Clear();
-        FlyingEnemy[] enemies = FindObjectsByType<FlyingEnemy>(FindObjectsSortMode.None);
+        FlyingEnemy[] enemies = FindObjectsByType<FlyingEnemy>();
         for (int i = 0; i < enemies.Length; i++)
         {
             if (enemies[i].gameObject.activeInHierarchy)

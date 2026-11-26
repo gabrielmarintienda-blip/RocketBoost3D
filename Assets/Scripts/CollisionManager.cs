@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 public class CollisionManager : MonoBehaviour
 {
     [Header("Audio")]
-    [SerializeField] private AudioSource sfxSource;     // Solo efectos (explosión, aterrizaje). Nunca se llama a Stop() sobre él.
-    [SerializeField] private AudioSource engineSource;  // El del propulsor (el mismo que use PlayerMovement). Es el único que se para.
+    [SerializeField] private AudioSource sfxSource;     // Effects only (explosion, landing). Stop() is never called on it.
+    [SerializeField] private AudioSource engineSource;  // Thruster source (PlayerMovement.ThrustSource). The only one that gets stopped.
     [SerializeField] private AudioClip explosionAudio;
     [SerializeField] private AudioClip landingAudio;
 
@@ -26,8 +26,11 @@ public class CollisionManager : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         movement = GetComponent<PlayerMovement>();
 
-        // Si no asignas sfxSource en el Inspector, intenta usar el AudioSource del objeto
+        // If sfxSource is not assigned in the Inspector, use the player's own AudioSource (effects only)
         if (sfxSource == null) sfxSource = GetComponent<AudioSource>();
+
+        // If engineSource is not assigned, use the thruster's dedicated source so it never mixes with effects
+        if (engineSource == null && movement != null) engineSource = movement.ThrustSource;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -120,7 +123,7 @@ public class CollisionManager : MonoBehaviour
         // Solo se para el motor; los efectos que estén sonando no se tocan
         if (engineSource != null) engineSource.Stop();
 
-        if (landingAudio != null) sfxSource.PlayOneShot(landingAudio);
+        if (landingAudio != null && sfxSource != null) sfxSource.PlayOneShot(landingAudio);
         landingParticles.Play();
         movement.enabled = false;
 

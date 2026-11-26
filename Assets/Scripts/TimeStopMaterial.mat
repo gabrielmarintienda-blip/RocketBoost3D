@@ -33,7 +33,7 @@ Material:
     - _Radius: -1
     - _Reverse: 0
     m_Colors:
-    - _Center: {r: 0.47860494, g: 0.27000046, b: 0, a: 0}
+    - _Center: {r: 0.552952, g: 0.3513185, b: 0, a: 0}
     - _RingColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

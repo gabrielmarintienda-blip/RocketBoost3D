@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.Audio;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -32,10 +33,38 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioClip thrustAudio;
+    [Tooltip("Optional: dedicated AudioSource for the thruster loop. If empty, one is created automatically as a child object")]
+    [SerializeField] private AudioSource thrustSource;
+    [Tooltip("Optional: mixer group for the thruster sound. If empty, the group of the player's own AudioSource is used")]
+    [SerializeField] private AudioMixerGroup thrustMixerGroup;
 
-    AudioSource audioSource;
+    // The thruster has its own AudioSource so that Stop() never cuts the shot sounds
+    // (shots use PlayOneShot on the player's AudioSource, which is shared with PlayerShooting)
+    public AudioSource ThrustSource => thrustSource;
+    private bool thrustMixerSynced;
     Rigidbody rb;
     PlayerShooting playerShooting;
+
+    void Awake()
+    {
+        // Created in Awake so other scripts (CollisionManager) can safely read ThrustSource in Start
+        if (thrustSource == null)
+        {
+            GameObject child = new GameObject("ThrustAudio");
+            child.transform.SetParent(transform, false);
+            thrustSource = child.AddComponent<AudioSource>();
+        }
+
+        thrustSource.clip = thrustAudio;
+        thrustSource.loop = true;
+        thrustSource.playOnAwake = false;
+        thrustSource.spatialBlend = 0f; // 2D sound
+        if (thrustMixerGroup != null)
+        {
+            thrustSource.outputAudioMixerGroup = thrustMixerGroup;
+            thrustMixerSynced = true;
+        }
+    }
 
     void OnEnable()
     {
@@ -44,10 +73,15 @@ public class PlayerMovement : MonoBehaviour
         shoot.Enable();
     }
 
+    void OnDisable()
+    {
+        // Movement is disabled on death / landing: make sure the thruster loop does not keep playing
+        if (thrustSource != null) thrustSource.Stop();
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
         // Remember the bar's full size and where its bottom edge is
         if (fuelBar != null)
@@ -142,9 +176,16 @@ public class PlayerMovement : MonoBehaviour
         {
             thrustParticles.Play();
         }
-        if (!audioSource.isPlaying)
+        if (!thrustMixerSynced)
         {
-            audioSource.PlayOneShot(thrustAudio);
+            // No group assigned: copy the one from the player's own AudioSource (set by PlayerShooting)
+            AudioSource playerSource = GetComponent<AudioSource>();
+            if (playerSource != null) thrustSource.outputAudioMixerGroup = playerSource.outputAudioMixerGroup;
+            thrustMixerSynced = true;
+        }
+        if (thrustAudio != null && !thrustSource.isPlaying)
+        {
+            thrustSource.Play(); // looped clip, only this source is ever stopped
         }
 
         // Spend fuel per second, not per frame
@@ -159,7 +200,10 @@ public class PlayerMovement : MonoBehaviour
     private void StopThrusting()
     {
         thrustParticles.Stop();
-        audioSource.Stop();
+        if (thrustSource.isPlaying)
+        {
+            thrustSource.Stop(); // only the thruster source: shots are never cut
+        }
     }
 
     /// <summary>

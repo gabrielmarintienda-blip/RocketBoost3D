@@ -196,7 +196,7 @@ public class BossController : MonoBehaviour
 
         if (removeMinionsOnDeath)
         {
-            foreach (FlyingEnemy enemy in FindObjectsByType<FlyingEnemy>(FindObjectsSortMode.None))
+            foreach (FlyingEnemy enemy in FindObjectsByType<FlyingEnemy>())
                 enemy.gameObject.SetActive(false);
         }
     }
