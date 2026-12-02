@@ -898,7 +898,7 @@ Transform:
   - {fileID: 1935159428}
   - {fileID: 24613759}
   - {fileID: 1956077686}
-  - {fileID: 1232620472}
+  - {fileID: 349630057}
   - {fileID: 316920045}
   - {fileID: 1936329894}
   - {fileID: 349484879}
@@ -2513,6 +2513,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4973914712965148641, guid: 1eb2f40ca57a16240a45024d31643a08, type: 3}
   m_PrefabInstance: {fileID: 1343206280661667069}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &349630056
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 126472129}
+    m_Modifications:
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -20.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 222.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -42.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7002868
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.71362996
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.018121473
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0015507254
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -91.724
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -50.360992
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 51.955
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261894024073738577, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+      propertyPath: m_Name
+      value: AmmoBox (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+--- !u!4 &349630057 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
+  m_PrefabInstance: {fileID: 349630056}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &372808725 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0f54db866ebb482498933fde11d5f78e, type: 3}
@@ -3511,8 +3573,8 @@ MonoBehaviour:
     startY: 210
     enemyCount: 1
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 1513442088}
     spawnCenter: {fileID: 1513442087}
@@ -3522,8 +3584,8 @@ MonoBehaviour:
     startY: 230
     enemyCount: 3
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 65870582}
     spawnCenter: {fileID: 65870581}
@@ -3533,8 +3595,8 @@ MonoBehaviour:
     startY: 250
     enemyCount: 2
     spawnInterval: 4
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
 --- !u!4 &519391434
 Transform:
@@ -9421,84 +9483,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3269279125952250898, guid: 0f54db866ebb482498933fde11d5f78e, type: 3}
---- !u!1001 &1232620471
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 126472129}
-    m_Modifications:
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -20.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 218.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 42.59
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7002868
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.71362996
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.018121473
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.0015507254
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -91.724
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -50.360992
-      objectReference: {fileID: 0}
-    - target: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 51.955
-      objectReference: {fileID: 0}
-    - target: {fileID: 3521631350968902957, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.1614432
-      objectReference: {fileID: 0}
-    - target: {fileID: 3521631350968902957, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3521631350968902957, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 25.18
-      objectReference: {fileID: 0}
-    - target: {fileID: 3521631350968902957, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4261894024073738577, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-      propertyPath: m_Name
-      value: AmmoBox (2)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
---- !u!4 &1232620472 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3489896791866221547, guid: 1de06b65441943b40b910b19ef862c8d, type: 3}
-  m_PrefabInstance: {fileID: 1232620471}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1242926799
 GameObject:
   m_ObjectHideFlags: 0
@@ -10217,8 +10201,8 @@ MonoBehaviour:
     startY: 210
     enemyCount: 1
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 1704241245}
     spawnCenter: {fileID: 1704241244}
@@ -10228,8 +10212,8 @@ MonoBehaviour:
     startY: 230
     enemyCount: 3
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 561875127}
     spawnCenter: {fileID: 561875126}
@@ -10239,8 +10223,8 @@ MonoBehaviour:
     startY: 250
     enemyCount: 2
     spawnInterval: 4
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
 --- !u!4 &1334793819
 Transform:
@@ -15128,8 +15112,8 @@ MonoBehaviour:
     startY: 110
     enemyCount: 1
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 1043663171}
     spawnCenter: {fileID: 1043663170}
@@ -15139,8 +15123,8 @@ MonoBehaviour:
     startY: 130
     enemyCount: 3
     spawnInterval: 2
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
   - enemyPool: {fileID: 283885514}
     spawnCenter: {fileID: 283885513}
@@ -15150,8 +15134,8 @@ MonoBehaviour:
     startY: 150
     enemyCount: 2
     spawnInterval: 4
-    overrideRotation: 0
-    spawnRotation: {x: 0, y: 0, z: 0}
+    overrideRotation: 1
+    spawnRotation: {x: 90, y: 0, z: 0}
     hasStarted: 0
 --- !u!4 &1960906753
 Transform:
