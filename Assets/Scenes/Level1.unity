@@ -54622,6 +54622,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: launchpad (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4347714451039193876, guid: b563fac52ba629d448973b16378da077, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
